@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "litellm-burn"
+version = "0.1.0"
+description = "Live terminal dashboard for team and model spend on a LiteLLM proxy"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Ariel Sakin" }]
+keywords = ["litellm", "tui", "spend", "cost", "dashboard", "llm", "terminal"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: System :: Monitoring",
+]
+dependencies = ["rich>=13"]
+
+[project.urls]
+Homepage = "https://github.com/asakin/litellm-burn"
+Issues = "https://github.com/asakin/litellm-burn/issues"
+
+[project.scripts]
+litellm-burn = "litellm_burn.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["litellm_burn"]
